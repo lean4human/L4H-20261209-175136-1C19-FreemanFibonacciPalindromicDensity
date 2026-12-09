@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175136-1C19-FreemanFibonacciPalindromicDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be the Fibonacci word, the limit of the nested words $S_0=a$, $S_1=ab$, $S_{n+2}=S_{n+1}S_n$, where juxtaposition denotes concatenation. For positive integers $m,r,s$ with $r\\ne s$, write $A=F(m,r,s)$ for the digit sequence obtained by replacing $a$ by $(rm,r)$ and $b$ by $(sm,s)$.\n\nWrite $L_0<L_1<\\cdots$ for the lengths of all $m$-palindromic prefixes of $A$, in increasing order. Is it true that for every such triple\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}=\\frac{1}{\\varphi},\n\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}\\,?\n$$",
+          "title": "Freeman’s Conjecture 7.1 on the exact m-palindromic density of Fibonacci substitutions",
+          "value": "The exact value asks whether extra $m$-palindromic prefixes of the substituted Fibonacci word can raise the limsup above the lower bound obtained from the standard Fibonacci prefixes."
+        },
+        "zh": {
+          "statement": "设 $F$ 为斐波那契字，即由 $S_0=a$、$S_1=ab$、$S_{n+2}=S_{n+1}S_n$ 给出的嵌套有限字的极限，其中并置表示拼接。对正整数 $m,r,s$，若 $r\\ne s$，将 $F$ 中的 $a$ 替换为 $(rm,r)$、将 $b$ 替换为 $(sm,s)$，所得数字序列记为 $A=F(m,r,s)$。\n\n将 $A$ 的所有 $m$-回文前缀的长度按递增顺序记为 $L_0<L_1<\\cdots$。是否对每组这样的参数都有\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}=\\frac{1}{\\varphi},\n\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}\\,?\n$$",
+          "title": "Freeman 猜想 7.1 中斐波那契替换字的精确 m-回文密度",
+          "value": "精确值问题询问，替换后的斐波那契字是否会因出现额外的 $m$-回文前缀，使相邻长度比的上极限高于由标准斐波那契前缀得到的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David M. Freeman"
+        ],
+        "locator": "§7, Conjecture 7.1, second sentence beginning “Furthermore”, printed p. 10 and PDF p. 10.",
+        "path": "README.md",
+        "prior_credit": "Freeman proves $d_m([F(m,r,s)])\\ge 1/\\varphi$ in §7, p. 9. The $m=1$ case follows from this lower bound and the ordinary aperiodic upper bound credited there to Stéphane Fischler [Fis06]. The fixed TrureTuring refutation concerns the universal bound in the first sentence of Conjecture 7.1.",
+        "revision": "0bb934ac56efcd4393381e11e655487cb37b44f1",
+        "sha256": "3001a6329041cbb3ccd69c7dd08583a7620c0ff62d9df83e7c4b3fb1c11d44cb"
+      },
+      "state": "preparing",
+      "target_digest": "4c4024e50096f9bb753d03457d3465bc11c93a58541aab50d0270e097e670882"
+    }
+  }
 }
