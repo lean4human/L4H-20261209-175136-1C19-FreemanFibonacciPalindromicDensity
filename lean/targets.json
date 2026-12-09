@@ -24,6 +24,30 @@
           "value": "精确值问题询问，替换后的斐波那契字是否会因出现额外的 $m$-回文前缀，使相邻长度比的上极限高于由标准斐波那契前缀得到的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain admits m = 1 and positive r or s equal to one. Only nonempty positive-digit prefixes qualify, including every qualifying prefix that ends inside a block.",
+        "correspondence": {
+          "conclusion": "For each admitted triple, the qualifying lengths form an infinite set and the upper limit of successive length ratios equals 1 divided by the golden ratio.",
+          "correspondence": "The frozen English text and decoded Chinese text encode the same substitution, reversal test, ordering, limit direction and equality as the Lean target and the source.",
+          "definitions": "Nested Fibonacci words produce the two-letter sequence. The two-digit substitution gives A, while exact rational reversal tests and the complete length enumeration define its density.",
+          "hypotheses": "The paper’s positive m, r, s are represented by natural variables with explicit positivity. The only condition on the two positive substitution parameters beyond positivity is r ≠ s.",
+          "reviewer": "site-review-CcJjkODK14PW99oVBPmqBgBEJUNPRCqQgAj_ymAvTjw",
+          "scope": "The second sentence is a separate equality about a fixed substituted family. The first sentence is the universal upper bound recorded under a separate permanent identifier.",
+          "source_statement": "Freeman, arXiv:1604.06755v2, §7, Conjecture 7.1, printed and PDF p. 10, second sentence beginning “Furthermore”. Sections 2 and 6 give the definitions and §7 p. 9 gives the family."
+        },
+        "dependencies": "Mathlib supplies GenContFract.convs', Nat.nth, Filter.limsup at Filter.atTop and Real.goldenRatio. The source correspondence uses Sections 2, 6 and 7. The target imports no TrureTuring theorem.",
+        "domains": "Sequence indices and lengths are natural numbers, finite continued fraction values are rational, and the density and reciprocal golden ratio are real.",
+        "evidence": {
+          "audit_sha256": "394a1b9e29d95b673a86b1721c609f01a57c016612c1f0b3a387a91893fb222a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "701d1716b0704e23704b42392bbbafd8e94a8e135ebcc62ae1f79ef87198d267"
+        },
+        "nonvacuity": "Section 7 p. 9 constructs infinitely many qualifying prefixes for every admitted triple by substituting into truncated standard Fibonacci prefixes of unbounded lengths.",
+        "preparer": "site-publication-0bb934ac56efcd4393381e11e655487cb37b44f1",
+        "reviewer": "site-review-CcJjkODK14PW99oVBPmqBgBEJUNPRCqQgAj_ymAvTjw",
+        "source_sha256": "3001a6329041cbb3ccd69c7dd08583a7620c0ff62d9df83e7c4b3fb1c11d44cb",
+        "target_digest": "4c4024e50096f9bb753d03457d3465bc11c93a58541aab50d0270e097e670882"
+      },
       "source": {
         "authors": [
           "David M. Freeman"
@@ -34,7 +58,7 @@
         "revision": "0bb934ac56efcd4393381e11e655487cb37b44f1",
         "sha256": "3001a6329041cbb3ccd69c7dd08583a7620c0ff62d9df83e7c4b3fb1c11d44cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4c4024e50096f9bb753d03457d3465bc11c93a58541aab50d0270e097e670882"
     }
   }
