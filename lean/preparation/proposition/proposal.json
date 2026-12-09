@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $m,r,s$ with $r\\ne s$",
+      "id": "parameters",
+      "lean_fragment": "∀ m r s : ℕ, 0 < m → 0 < r → 0 < s → r ≠ s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F$ be the Fibonacci word, the limit of the nested words $S_0=a$, $S_1=ab$, $S_{n+2}=S_{n+1}S_n$, where juxtaposition denotes concatenation.",
+      "id": "fibonacci-word",
+      "lean_fragment": "def FreemanFibonacciDensity.standardWords : ℕ → List Bool × List Bool\n  | 0 => ([true], [true, false])\n  | n + 1 =>\n      let words := FreemanFibonacciDensity.standardWords n\n      (words.2, words.2 ++ words.1)\n\ndef FreemanFibonacciDensity.fibonacciLetter (n : ℕ) : Bool :=\n  let word := (FreemanFibonacciDensity.standardWords n).1\n  (word[n]?).getD true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $A=F(m,r,s)$ for the digit sequence obtained by replacing $a$ by $(rm,r)$ and $b$ by $(sm,s)$.",
+      "id": "substitution",
+      "lean_fragment": "def FreemanFibonacciDensity.digits (m r s : ℕ) (n : ℕ) : ℕ :=\n  let t := if FreemanFibonacciDensity.fibonacciLetter (n / 2) then r else s\n  if n % 2 = 0 then t * m else t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty finite list $U=(u_0,\\dots,u_j)$ of positive integers, $[U]=[u_0;\\,u_1,\\dots,u_j]$ is its regular continued fraction value. The list qualifies as $m$-palindromic when $[U]=m[U^{\\mathrm{rev}}]$, where $U^{\\mathrm{rev}}$ denotes reversal.",
+      "id": "finite-reversal",
+      "lean_fragment": "def FreemanFibonacciDensity.finiteCF : List ℕ → ℚ\n  | [] => 0\n  | a :: tail =>\n      (⟨(a : ℚ), Stream'.Seq.ofList (tail.map fun b => ⟨1, (b : ℚ)⟩)⟩ :\n        GenContFract ℚ).convs' tail.length\n\ndef FreemanFibonacciDensity.IsFiniteMPalindrome (m : ℕ) (U : List ℕ) : Prop :=\n  U ≠ [] ∧ (∀ a ∈ U, 0 < a) ∧\n    FreemanFibonacciDensity.finiteCF U = (m : ℚ) * FreemanFibonacciDensity.finiteCF U.reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ratios defining the density use consecutive lengths in the full enumeration, including prefixes that stop inside a substitution block if they qualify.",
+      "id": "qualifying-lengths",
+      "lean_fragment": "  0 < n ∧ FreemanFibonacciDensity.IsFiniteMPalindrome m (List.ofFn fun i : Fin n => A i)\n\nnoncomputable def FreemanFibonacciDensity.density (m : ℕ) (A : ℕ → ℕ) : ℝ :=\n  let L := Nat.nth (FreemanFibonacciDensity.PrefixLength m A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Freeman exhibits infinitely many qualifying lengths in §7.",
+      "id": "infinite-prefixes",
+      "lean_fragment": "Set.Infinite {n : ℕ | FreemanFibonacciDensity.PrefixLength m A n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such triple\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}=\\frac{1}{\\varphi},\n\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}\\,?\n$$",
+      "id": "density-equality",
+      "lean_fragment": "  Filter.limsup (fun k : ℕ => (L k : ℝ) / (L (k + 1) : ℝ)) Filter.atTop\n\ndef wishpool_target_prop : Prop :=\n  ∀ m r s : ℕ, 0 < m → 0 < r → 0 < s → r ≠ s →\n    let A := FreemanFibonacciDensity.digits m r s\n    Set.Infinite {n : ℕ | FreemanFibonacciDensity.PrefixLength m A n} ∧\n      FreemanFibonacciDensity.density m A = 1 / Real.goldenRatio",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0bb934ac56efcd4393381e11e655487cb37b44f1",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the substitution, tests actual positive prefixes by rational reversal equality, and takes the upper limit over consecutive lengths in the full list.",
+      "credit": "David M. Freeman proposed the equality in §7, Conjecture 7.1, second sentence. Freeman proved the lower bound on p. 9 and credited Stéphane Fischler for the ordinary aperiodic upper bound. The fixed TrureTuring refutation concerns the first sentence.",
+      "motivation": "Freeman’s construction gives the density lower bound for Fibonacci substitutions. The equality asks whether the full list of qualifying prefixes attains a larger upper limit.",
+      "statement": "Let $F$ be the Fibonacci word, the limit of the nested words $S_0=a$, $S_1=ab$, $S_{n+2}=S_{n+1}S_n$, where juxtaposition denotes concatenation. For positive integers $m,r,s$ with $r\\ne s$, write $A=F(m,r,s)$ for the digit sequence obtained by replacing $a$ by $(rm,r)$ and $b$ by $(sm,s)$.\n\nWrite $L_0<L_1<\\cdots$ for the lengths of all $m$-palindromic prefixes of $A$, in increasing order. Is it true that for every such triple\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}=\\frac{1}{\\varphi},\n\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}\\,?\n$$",
+      "title": "Freeman’s Conjecture 7.1 on the exact m-palindromic density of Fibonacci substitutions"
+    },
+    "zh": {
+      "contribution": "Lean 固定斐波那契字的两项替换，以有理数的连分数倒序等式筛选前缀，并对全部合格长度中相邻两项的比值取上极限。",
+      "credit": "等式由 David M. Freeman 在第 7 节猜想 7.1 第二句提出，下界见同文第 9 页。原文将普通非最终周期词的上界归功于 Stéphane Fischler。固定的 TrureTuring 否证针对第一句。",
+      "motivation": "Freeman 已给出斐波那契替换族的密度下界。本题询问，纳入全部合格前缀后，相邻长度比的上极限是否恰好等于该下界。",
+      "statement": "设 $F$ 为斐波那契字，即由 $S_0=a$、$S_1=ab$、$S_{n+2}=S_{n+1}S_n$ 给出的嵌套有限字的极限，其中并置表示拼接。对正整数 $m,r,s$，若 $r\\ne s$，将 $F$ 中的 $a$ 替换为 $(rm,r)$、将 $b$ 替换为 $(sm,s)$，所得数字序列记为 $A=F(m,r,s)$。\n\n将 $A$ 的所有 $m$-回文前缀的长度按递增顺序记为 $L_0<L_1<\\cdots$。是否对每组这样的参数都有\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}=\\frac{1}{\\varphi},\n\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}\\,?\n$$",
+      "title": "Freeman 猜想 7.1 中斐波那契替换字的精确 m-回文密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175136-1C19-FreemanFibonacciPalindromicDensity",
+  "review_scope": {
+    "boundary_cases": "The domain admits m = 1 and positive r or s equal to one. Only nonempty positive-digit prefixes qualify, including every qualifying prefix that ends inside a block.",
+    "correspondence": {
+      "conclusion": "For each admitted triple, the qualifying lengths form an infinite set and the upper limit of successive length ratios equals 1 divided by the golden ratio.",
+      "correspondence": "The frozen English text and decoded Chinese text encode the same substitution, reversal test, ordering, limit direction and equality as the Lean target and the source.",
+      "definitions": "Nested Fibonacci words produce the two-letter sequence. The two-digit substitution gives A, while exact rational reversal tests and the complete length enumeration define its density.",
+      "hypotheses": "The paper’s positive m, r, s are represented by natural variables with explicit positivity. The only condition on the two positive substitution parameters beyond positivity is r ≠ s.",
+      "reviewer": "site-review-CcJjkODK14PW99oVBPmqBgBEJUNPRCqQgAj_ymAvTjw",
+      "scope": "The second sentence is a separate equality about a fixed substituted family. The first sentence is the universal upper bound recorded under a separate permanent identifier.",
+      "source_statement": "Freeman, arXiv:1604.06755v2, §7, Conjecture 7.1, printed and PDF p. 10, second sentence beginning “Furthermore”. Sections 2 and 6 give the definitions and §7 p. 9 gives the family."
+    },
+    "dependencies": "Mathlib supplies GenContFract.convs', Nat.nth, Filter.limsup at Filter.atTop and Real.goldenRatio. The source correspondence uses Sections 2, 6 and 7. The target imports no TrureTuring theorem.",
+    "domains": "Sequence indices and lengths are natural numbers, finite continued fraction values are rational, and the density and reciprocal golden ratio are real.",
+    "nonvacuity": "Section 7 p. 9 constructs infinitely many qualifying prefixes for every admitted triple by substituting into truncated standard Fibonacci prefixes of unbounded lengths.",
+    "preparer": "site-publication-0bb934ac56efcd4393381e11e655487cb37b44f1",
+    "reviewer": "site-review-CcJjkODK14PW99oVBPmqBgBEJUNPRCqQgAj_ymAvTjw",
+    "source_sha256": "3001a6329041cbb3ccd69c7dd08583a7620c0ff62d9df83e7c4b3fb1c11d44cb",
+    "target_digest": "4c4024e50096f9bb753d03457d3465bc11c93a58541aab50d0270e097e670882"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David M. Freeman"
+    ],
+    "locator": "§7, Conjecture 7.1, second sentence beginning “Furthermore”, printed p. 10 and PDF p. 10.",
+    "path": "README.md",
+    "prior_credit": "Freeman proves $d_m([F(m,r,s)])\\ge 1/\\varphi$ in §7, p. 9. The $m=1$ case follows from this lower bound and the ordinary aperiodic upper bound credited there to Stéphane Fischler [Fis06]. The fixed TrureTuring refutation concerns the universal bound in the first sentence of Conjecture 7.1.",
+    "revision": "0bb934ac56efcd4393381e11e655487cb37b44f1",
+    "sha256": "3001a6329041cbb3ccd69c7dd08583a7620c0ff62d9df83e7c4b3fb1c11d44cb"
+  },
+  "source_digest": "3001a6329041cbb3ccd69c7dd08583a7620c0ff62d9df83e7c4b3fb1c11d44cb",
+  "sources": {
+    "README.md": {
+      "sha256": "3001a6329041cbb3ccd69c7dd08583a7620c0ff62d9df83e7c4b3fb1c11d44cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.ContinuedFractions.Basic\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.NumberTheory.Real.GoldenRatio\nimport Mathlib.Order.LiminfLimsup\n\ndef FreemanFibonacciDensity.standardWords : ℕ → List Bool × List Bool\n  | 0 => ([true], [true, false])\n  | n + 1 =>\n      let words := FreemanFibonacciDensity.standardWords n\n      (words.2, words.2 ++ words.1)\n\ndef FreemanFibonacciDensity.fibonacciLetter (n : ℕ) : Bool :=\n  let word := (FreemanFibonacciDensity.standardWords n).1\n  (word[n]?).getD true\n\ndef FreemanFibonacciDensity.digits (m r s : ℕ) (n : ℕ) : ℕ :=\n  let t := if FreemanFibonacciDensity.fibonacciLetter (n / 2) then r else s\n  if n % 2 = 0 then t * m else t\n\ndef FreemanFibonacciDensity.finiteCF : List ℕ → ℚ\n  | [] => 0\n  | a :: tail =>\n      (⟨(a : ℚ), Stream'.Seq.ofList (tail.map fun b => ⟨1, (b : ℚ)⟩)⟩ :\n        GenContFract ℚ).convs' tail.length\n\ndef FreemanFibonacciDensity.IsFiniteMPalindrome (m : ℕ) (U : List ℕ) : Prop :=\n  U ≠ [] ∧ (∀ a ∈ U, 0 < a) ∧\n    FreemanFibonacciDensity.finiteCF U = (m : ℚ) * FreemanFibonacciDensity.finiteCF U.reverse\n\ndef FreemanFibonacciDensity.PrefixLength (m : ℕ) (A : ℕ → ℕ) (n : ℕ) : Prop :=\n  0 < n ∧ FreemanFibonacciDensity.IsFiniteMPalindrome m (List.ofFn fun i : Fin n => A i)\n\nnoncomputable def FreemanFibonacciDensity.density (m : ℕ) (A : ℕ → ℕ) : ℝ :=\n  let L := Nat.nth (FreemanFibonacciDensity.PrefixLength m A)\n  Filter.limsup (fun k : ℕ => (L k : ℝ) / (L (k + 1) : ℝ)) Filter.atTop\n\ndef wishpool_target_prop : Prop :=\n  ∀ m r s : ℕ, 0 < m → 0 < r → 0 < s → r ≠ s →\n    let A := FreemanFibonacciDensity.digits m r s\n    Set.Infinite {n : ℕ | FreemanFibonacciDensity.PrefixLength m A n} ∧\n      FreemanFibonacciDensity.density m A = 1 / Real.goldenRatio\n",
+    "state": "preparing",
+    "target_digest": "4c4024e50096f9bb753d03457d3465bc11c93a58541aab50d0270e097e670882"
+  },
+  "target_id": "proposition"
+}

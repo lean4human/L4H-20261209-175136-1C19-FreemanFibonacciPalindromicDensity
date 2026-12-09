@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premises exclude zero and equal r and s, and admit r = 1 or s = 1 and m = 1.",
+      "clause": "parameters",
+      "conclusion": "Every admitted triple has the infinite-prefix and density obligations for its corresponding substituted word.",
+      "definitions": "Section 2 defines the paper’s natural numbers as positive. Lean’s natural numbers include zero, so each positivity premise restores that domain.",
+      "dependencies": "The domain uses natural numbers, strict inequalities and disequality. These guards add no imported number-theoretic premise.",
+      "hypotheses": "Each of m, r and s must be positive, and r and s must differ. Their order is arbitrary.",
+      "nonvacuity": "The triple m = 2, r = 1, s = 2 is admissible, and Section 7 constructs qualifying prefixes for every admissible triple.",
+      "quantifiers": "The target binds every triple m, r, s of natural numbers, with m carried over from the first sentence into the second.",
+      "scope_and_credit": "Freeman’s second sentence inherits the positive m fixed in Section 7 and introduces the two distinct positive substitution parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, lookup gives the initial a. The invariant length(S_n) ≥ n+1 places every lookup in range.",
+      "clause": "fibonacci-word",
+      "conclusion": "The letter at index n of S_n is the letter at index n of the infinite Fibonacci word because the finite words are nested.",
+      "definitions": "The first and second list components are S_n and S_(n+1). Boolean true represents a, and false represents b.",
+      "dependencies": "The definition uses recursion on naturals, list append and optional list indexing. The bound follows since length(S_(n+2)) increases by at least one over length(S_(n+1)).",
+      "hypotheses": "The recurrence starts at a and ab and extends each prefix by appending the preceding word. The lengths strictly grow from one.",
+      "nonvacuity": "The first six words agree with p. 9. Their nesting and strictly growing lengths yield a letter at every finite index.",
+      "quantifiers": "The Fibonacci letter is fixed at each zero-based index n, independently of every choice of the substitution parameters.",
+      "scope_and_credit": "Section 7 fixes the Fibonacci word and lists its standard prefixes. The Lean recurrence gives that word with explicit initial indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first block is (rm,r) and the next is (sm,s). Multiplication by one is allowed and gives blocks (r,r) and (s,s).",
+      "clause": "substitution",
+      "conclusion": "The natural quotient n / 2 locates the source letter and remainder n % 2 selects the corresponding digit of its block.",
+      "definitions": "The source letter at i selects t = r for a or t = s for b. The two emitted digits are t times m followed by t.",
+      "dependencies": "Natural quotient and remainder by two and the fixed Fibonacci-letter definition determine the sequence pointwise.",
+      "hypotheses": "The positivity of m, r and s makes both digits positive for either letter. Distinct r and s distinguish the blocks.",
+      "nonvacuity": "The source word has a letter at every index, so the two-digit substitution gives a positive digit at every natural index.",
+      "quantifiers": "For each admissible triple and each index i of F, the substitution fixes the two digits at indices 2i and 2i+1.",
+      "scope_and_credit": "Freeman defines F(m,r,s) on p. 9 by substitutions into the Fibonacci word, with the scaled digit preceding the unscaled digit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty evaluator value is excluded by the predicate. A positive singleton qualifies exactly when m = 1.",
+      "clause": "finite-reversal",
+      "conclusion": "The forward rational value equals m times the rational value of the reversed list. The multiplier appears on the reversed side.",
+      "definitions": "Unit partial numerators and all supplied denominators in GenContFract give the regular finite fraction. List.reverse reverses the digit list.",
+      "dependencies": "GenContFract.convs' at index tail.length uses the head and all tail terms. The test compares exact rational values.",
+      "hypotheses": "The qualifying predicate requires a nonempty list and positivity of every digit, including the initial digit, as in Section 2.",
+      "nonvacuity": "Section 7 supplies actual qualifying words. Positive digits also keep all denominators in the usual finite continued fraction evaluation positive.",
+      "quantifiers": "The finite test applies to every candidate digit list of each substituted sequence, with the same fixed m for the forward and reversed lists.",
+      "scope_and_credit": "Section 2 defines the m-palindrome by equality of values and distinguishes digit lists from their continued fraction values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is excluded. A qualifying singleton or an odd-length prefix is included, and the first prefix includes the digit at index zero.",
+      "clause": "qualifying-lengths",
+      "conclusion": "Successive terms of the enumeration have no intervening qualifying length, which is the adjacency required in Section 6.",
+      "definitions": "List.ofFn over Fin n takes the digits at indices 0 through n−1. The enumeration sorts all passing lengths in increasing order.",
+      "dependencies": "Fin, List.ofFn and Nat.nth give the full enumeration from the fixed prefix predicate. No length subsequence is an input.",
+      "hypotheses": "Only positivity of the length and the finite m-palindrome test determine membership. Every block alignment is allowed.",
+      "nonvacuity": "Section 7 supplies unbounded qualifying lengths, so there is a well-defined kth length for every natural k.",
+      "quantifiers": "Each positive length n is tested, and Nat.nth selects the kth member of the qualifying length set for every natural k.",
+      "scope_and_credit": "Section 6 specifies consecutive qualifying prefixes. The standard Fibonacci prefixes on p. 9 witness a lower bound inside that full enumeration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The p. 9 family starts with the standard words indexed n ≥ 2, so the two-letter truncation leaves a nonempty prefix.",
+      "clause": "infinite-prefixes",
+      "conclusion": "The infinitude conjunct ensures that the density uses an infinite increasing sequence of distinct positive qualifying lengths.",
+      "definitions": "An infinite set of distinct passing lengths implements the source’s infinitely many qualifying prefixes definition.",
+      "dependencies": "The source justification is the truncated Fibonacci prefix construction via Lemmas 3.6 and 3.9. The target only imports the set and prefix machinery.",
+      "hypotheses": "Section 7 constructs this property from the stated parameters, so the target places it in the conclusion alongside the equality.",
+      "nonvacuity": "The lengths 2f_(n+2)−4 of the constructed prefixes tend to infinity for admissible triples, as described on p. 9.",
+      "quantifiers": "The length set must be infinite for each admitted triple, with the same sequence A and parameter m as in its density equation.",
+      "scope_and_credit": "The infinitude conjunct spells out a prerequisite already established by Freeman for the exact family on p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every denominator is a positive length cast to the reals. Ignoring a finite initial stretch of the enumeration preserves the upper limit.",
+      "clause": "density-equality",
+      "conclusion": "The conclusion states equality to the reciprocal of the golden ratio, as asked in the second sentence of Conjecture 7.1.",
+      "definitions": "Filter.limsup at Filter.atTop takes the upper limit of the real ratio L_k divided by L_(k+1). Real.goldenRatio represents (1+√5)/2.",
+      "dependencies": "The target uses Mathlib’s real division, golden ratio and filter limsup. The target expresses a claim about all qualifying lengths.",
+      "hypotheses": "The density equation uses the fixed substitution and is paired with the established infinitude of its passing lengths.",
+      "nonvacuity": "The source construction gives an infinite list, and every consecutive-length ratio is positive and less than one.",
+      "quantifiers": "The equality must hold for every positive triple with r ≠ s. The limsup ranges over the natural index k of the full qualifying list.",
+      "scope_and_credit": "Freeman’s p. 9 proof gives the lower bound. The second sentence asks for equality, and the fixed TrureTuring result has the first sentence as its scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "701d1716b0704e23704b42392bbbafd8e94a8e135ebcc62ae1f79ef87198d267",
+  "repository": "lean4human/L4H-20261209-175136-1C19-FreemanFibonacciPalindromicDensity",
+  "reviewer_operation": "site-review-CcJjkODK14PW99oVBPmqBgBEJUNPRCqQgAj_ymAvTjw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the full second sentence of Conjecture 7.1 and all the definitions it invokes. They cover the positive distinct parameters, Fibonacci word, substituted digits, finite reversal test, complete successive-length list, its infinitude and the exact upper limit. Section 7 p. 9 supplies infinitude and the lower bound. The target makes infinitude explicit as a conjunct for every admitted triple. Section 6 defines the density on consecutive qualifying prefixes, and the target enumerates every passing length before taking the upper limit. The first sentence has a separate permanent identifier and is the scope of the fixed TrureTuring refutation.",
+  "source_digest": "3001a6329041cbb3ccd69c7dd08583a7620c0ff62d9df83e7c4b3fb1c11d44cb",
+  "target_id": "proposition"
+}
