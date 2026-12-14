@@ -20,6 +20,7 @@ private theorem freeman_fibonacciLetter_eq (n : ℕ) :
     FreemanFibonacciDensity.fibonacciLetter n = goldenWord n := by
   simp only [FreemanFibonacciDensity.fibonacciLetter, freeman_standardWords_eq,
     getElem?_pos (fibWord n) n (index_lt_diagonal_level n), Option.getD_some, goldenWord]
+  exact (List.get_eq_getElem (l := fibWord n) (i := ⟨n, index_lt_diagonal_level n⟩)).symm
 
 private theorem freeman_digits_eq (m r s : ℕ) :
     FreemanFibonacciDensity.digits m r s = goldenDigit m r s := by
